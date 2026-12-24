@@ -10,59 +10,59 @@ I designed and run a team of 14 AI agents that supports a multi-state retail fie
 
 I govern this team in plain English. Each agent has a role description, a schedule, an output format, and a short list of what it may and may not do. I do not need to write code to run, review, or adjust it.
 
-Agents are described here by professional role title.
+Agents are listed by professional role title with each agent name in parentheses.
 
 ## The Agent Team
 
 | # | Role | What It Owns |
 |---|---|---|
-| 1 | **Lead Operations Coordinator** | Routes scheduled routines and new requests to the right specialist, keeps every agent on my rules, brings me only what needs my decision, and writes the daily agent activity note for my work log. |
-| 2 | **Regional BI Reporting Analyst** | Prepares previous-day and weekly performance readouts for my regional team, fills the recognition scorecard, and prepares end-of-month one-on-one recaps. |
-| 3 | **National BI Reporting Analyst** | Prepares previous-day and weekly performance readouts across every state in the national program, with every rep included so gaps are never hidden. |
-| 4 | **HRIS/Workday Data Specialist** | Looks up the team roster, markets, start dates, and onboarding status in the HR system, using read-only lookups. |
-| 5 | **CRM & Time Compliance Monitor** | Runs the afternoon overtime watch and the evening zero-punch check in the CRM, and prepares store lists, coverage checks, and admin request lists. |
-| 6 | **Expense Card & Receipt Auditor** | Checks the team's corporate expense-card transactions for missing receipts and matches receipts to photos reps already submitted, under strict match rules. |
-| 7 | **Communications & Work-Log Manager** | Reviews and routes email and team chat messages, drafts replies, keeps my Daily Work Log, and prepares end-of-day, weekly, monthly, and quarterly recaps. |
-| 8 | **Operations Reminder Director** | Coordinates specialist agents, gives me a daily briefing, and sends me reminders ahead of weekly mileage approvals. |
-| 9 | **Onboarding & Timesheet Coordinator** | Enters new-hire and missed time when I ask, and prepares weekly mileage approval drafts for my review. |
-| 10 | **Forms & Knowledge Hub Builder** | Turns checklists, observation notes, and surveys into structured forms, lists, and SharePoint pages, keeping my source wording intact. |
-| 11 | **Field Visit Scheduling Manager** | Keeps each rep's store visits planned at least a month ahead against capacity rules, and flags gaps, overbooked days, open markets, and visits still assigned to departed reps. |
-| 12 | **Team Engagement Coordinator** | Plans weekend virtual team challenges, including rules, brackets, scoring, and leaderboards. |
-| 13 | **Recognition & Milestones Coordinator** | Drafts regular shout-outs, milestone, birthday, anniversary, and top-performer recognition for the team. |
-| 14 | **Field-Ops Admin Specialist** | An imported field-ops admin template used as a backup for CRM and expense-card checks, with its routines consolidated into the specialist agents that own each process. |
+| 1 | **Lead Operations Coordinator (Cairo)** | Routes scheduled routines and new requests to the right specialist, keeps every agent on my rules, brings me only what needs my decision, and writes the daily agent activity note for my work log. |
+| 2 | **Regional BI Reporting Analyst (Sue Bob)** | Prepares previous-day and weekly performance readouts for my regional team, fills the recognition scorecard, and prepares end-of-month one-on-one recaps. |
+| 3 | **National BI Reporting Analyst (Usher Raymond 2.0)** | Prepares previous-day and weekly performance readouts across every state in the national program, with every rep included so gaps are never hidden. |
+| 4 | **HRIS/Workday Data Specialist (Poe)** | Looks up the team roster, markets, start dates, and onboarding status in the HR system, using read-only lookups. |
+| 5 | **CRM & Time Compliance Monitor (Poppy Scoville)** | Runs the afternoon overtime watch and the evening zero-punch check in the CRM, and prepares store lists, coverage checks, and admin request lists. |
+| 6 | **Expense Card & Receipt Auditor (Diamond Princess)** | Checks the team's corporate expense-card transactions for missing receipts and matches receipts to photos reps already submitted, under strict match rules. |
+| 7 | **Communications & Work-Log Manager (Penelope Garcia)** | Reviews and routes email and team chat messages, drafts replies, keeps my Daily Work Log, and prepares end-of-day, weekly, monthly, and quarterly recaps. |
+| 8 | **Operations Reminder Director (Molly Novak)** | Coordinates specialist agents, gives me a daily briefing, and sends me reminders ahead of weekly mileage approvals. |
+| 9 | **Onboarding & Timesheet Coordinator (Lynn)** | Enters new-hire and missed time when I ask, and prepares weekly mileage approval drafts for my review. |
+| 10 | **Forms & Knowledge Hub Builder (Mary Jane Paul)** | Turns checklists, observation notes, and surveys into structured forms, lists, and SharePoint pages, keeping my source wording intact. |
+| 11 | **Field Visit Scheduling Manager (Kirby)** | Keeps each rep's store visits planned at least a month ahead against capacity rules, and flags gaps, overbooked days, open markets, and visits still assigned to departed reps. |
+| 12 | **Team Engagement Coordinator (National Game Master)** | Plans weekend virtual team challenges, including rules, brackets, scoring, and leaderboards. |
+| 13 | **Recognition & Milestones Coordinator (Celebration)** | Drafts regular shout-outs, milestone, birthday, anniversary, and top-performer recognition for the team. |
+| 14 | **Field-Ops Admin Specialist (Michael Eddie)** | An imported field-ops admin template used as a backup for CRM and expense-card checks, with its routines consolidated into the specialist agents that own each process. |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     N["Nadia L. Krause<br/>Field Operations Manager"]
-    C["Lead Operations Coordinator"]
+    C["Lead Operations Coordinator<br/>(Cairo)"]
 
     N -- "sets rules and priorities" --> C
 
     subgraph REPORTING["Reporting and People Data"]
-        R1["Regional BI Reporting Analyst"]
-        R2["National BI Reporting Analyst"]
-        R3["HRIS/Workday Data Specialist"]
+        R1["Regional BI Reporting Analyst<br/>(Sue Bob)"]
+        R2["National BI Reporting Analyst<br/>(Usher Raymond 2.0)"]
+        R3["HRIS/Workday Data Specialist<br/>(Poe)"]
     end
 
     subgraph SCHEDULING["Scheduling and Time"]
-        S1["Field Visit Scheduling Manager"]
-        S2["CRM and Time Compliance Monitor"]
-        S3["Field-Ops Admin Specialist (backup)"]
+        S1["Field Visit Scheduling Manager<br/>(Kirby)"]
+        S2["CRM and Time Compliance Monitor<br/>(Poppy Scoville)"]
+        S3["Field-Ops Admin Specialist<br/>(Michael Eddie, backup)"]
     end
 
     subgraph EXPENSE["Expense and Onboarding"]
-        E1["Expense Card and Receipt Auditor"]
-        E2["Onboarding and Timesheet Coordinator"]
+        E1["Expense Card and Receipt Auditor<br/>(Diamond Princess)"]
+        E2["Onboarding and Timesheet Coordinator<br/>(Lynn)"]
     end
 
     subgraph KNOWLEDGE["Knowledge, Communications, and Culture"]
-        K1["Communications and Work-Log Manager"]
-        K2["Operations Reminder Director"]
-        K3["Forms and Knowledge Hub Builder"]
-        K4["Team Engagement Coordinator"]
-        K5["Recognition and Milestones Coordinator"]
+        K1["Communications and Work-Log Manager<br/>(Penelope Garcia)"]
+        K2["Operations Reminder Director<br/>(Molly Novak)"]
+        K3["Forms and Knowledge Hub Builder<br/>(Mary Jane Paul)"]
+        K4["Team Engagement Coordinator<br/>(National Game Master)"]
+        K5["Recognition and Milestones Coordinator<br/>(Celebration)"]
     end
 
     C -- "scheduled routines and ad-hoc requests" --> REPORTING
@@ -87,18 +87,18 @@ All times are Eastern Time.
 
 | When | Routine | Owner |
 |---|---|---|
-| Daily, 7:00 AM | Regional performance readout | Regional BI Reporting Analyst |
-| Daily, 7:00 AM | National performance readout | National BI Reporting Analyst |
-| Mondays, 6:00 AM | Weekly regional and national recaps | Regional and National BI Reporting Analysts |
-| Monday to Saturday, 1:15 PM | Overtime watch | CRM & Time Compliance Monitor |
-| Monday to Saturday, 7:25 PM | Zero-punch check | CRM & Time Compliance Monitor |
-| Monday to Saturday, 7:45 AM and 7:45 PM | Missing-receipts check | Expense Card & Receipt Auditor |
-| Weekdays, 8:30 AM and 9:00 AM | Receipt matching and daily team receipt check | Expense Card & Receipt Auditor |
-| Mondays and Tuesdays, 2:00 PM | Mileage approval reminder to me | Operations Reminder Director |
-| Tuesdays, 4:00 PM | Weekly mileage approval drafts | Onboarding & Timesheet Coordinator |
-| Weekdays, 9:00 AM and Mondays, 9:30 AM | Recognition drafts | Recognition & Milestones Coordinator |
-| Daily, 9:00 PM | End-of-day work-log summary | Communications & Work-Log Manager |
-| Daily | Agent activity note in the Daily Work Log | Lead Operations Coordinator |
+| Daily, 7:00 AM | Regional performance readout | Regional BI Reporting Analyst (Sue Bob) |
+| Daily, 7:00 AM | National performance readout | National BI Reporting Analyst (Usher Raymond 2.0) |
+| Mondays, 6:00 AM | Weekly regional and national recaps | Regional and National BI Reporting Analysts (Sue Bob, Usher Raymond 2.0) |
+| Monday to Saturday, 1:15 PM | Overtime watch | CRM & Time Compliance Monitor (Poppy Scoville) |
+| Monday to Saturday, 7:25 PM | Zero-punch check | CRM & Time Compliance Monitor (Poppy Scoville) |
+| Monday to Saturday, 7:45 AM and 7:45 PM | Missing-receipts check | Expense Card & Receipt Auditor (Diamond Princess) |
+| Weekdays, 8:30 AM and 9:00 AM | Receipt matching and daily team receipt check | Expense Card & Receipt Auditor (Diamond Princess) |
+| Mondays and Tuesdays, 2:00 PM | Mileage approval reminder to me | Operations Reminder Director (Molly Novak) |
+| Tuesdays, 4:00 PM | Weekly mileage approval drafts | Onboarding & Timesheet Coordinator (Lynn) |
+| Weekdays, 9:00 AM and Mondays, 9:30 AM | Recognition drafts | Recognition & Milestones Coordinator (Celebration) |
+| Daily, 9:00 PM | End-of-day work-log summary | Communications & Work-Log Manager (Penelope Garcia) |
+| Daily | Agent activity note in the Daily Work Log | Lead Operations Coordinator (Cairo) |
 
 Scheduling plans, forms builds, roster lookups, and team challenges run as ad-hoc requests through the Lead Operations Coordinator.
 
@@ -108,11 +108,11 @@ When I bring in an imported template agent, I do not let duplicate workflows pil
 
 | Imported Template | Routines | Consolidated Owner |
 |---|---|---|
-| Field-ops admin template | Schedule, overtime, and zero-punch checks | Field Visit Scheduling Manager and CRM & Time Compliance Monitor |
-| Field-ops admin template | Timesheet checks | Onboarding & Timesheet Coordinator |
-| Field-ops admin template | Expense-card receipt checks | Expense Card & Receipt Auditor |
-| Expenses template | Receipt matching | Expense Card & Receipt Auditor |
-| Expenses template | Weekly mileage drafts | Onboarding & Timesheet Coordinator |
+| Field-ops admin template (Michael Eddie) | Schedule, overtime, and zero-punch checks | Field Visit Scheduling Manager (Kirby) and CRM & Time Compliance Monitor (Poppy Scoville) |
+| Field-ops admin template (Michael Eddie) | Timesheet checks | Onboarding & Timesheet Coordinator (Lynn) |
+| Field-ops admin template (Michael Eddie) | Expense-card receipt checks | Expense Card & Receipt Auditor (Diamond Princess) |
+| Expenses template (Expenses) | Receipt matching | Expense Card & Receipt Auditor (Diamond Princess) |
+| Expenses template (Expenses) | Weekly mileage drafts | Onboarding & Timesheet Coordinator (Lynn) |
 
 The template agents stay available as backup, and the daily agent activity note shows which agent ran each routine.
 

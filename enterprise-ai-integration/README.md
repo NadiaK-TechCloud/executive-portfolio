@@ -1,79 +1,73 @@
-# Weekly KPI Scorecard Validation & Reporting Checks (Plain-English Spec)
+# Cross-Platform Workflow Handoffs & System Governance (Plain-English Spec)
 
-**Portfolio area:** Data & Business Intelligence
+**Portfolio area:** Enterprise Technology Integration
 **Status:** Experience
 **Owner:** Nadia L. Krause, Field Operations Manager
 
-> This folder documents the plain-English validation and scoring rules behind my weekly recognition and coaching scorecard. It replaces an earlier Python starter script, so the rules can be governed in plain English without writing code.
+> This folder documents how I coordinate real operational work across enterprise platforms without custom API code. It replaces an earlier mock API script, so the handoffs can be read and governed in plain English.
 
 ## Overview
 
-The KPI scorecard gives me an objective way to recognize top performers and focus coaching across my team. It is filled for the daily readout and the Monday weekly recap, at both regional scope (my 13 markets across Georgia, Alabama, and Tennessee) and national scope (every state in the program). This page explains how the scorecard is structured, how I keep scoring consistent, and the checks I run before any scorecard or recap is shared.
+My field operations work runs across several business systems: performance dashboards, the CRM, the HR system, the corporate expense-card platform, and Microsoft 365. I coordinate a team of AI agents that works inside these systems through the browser, gathers facts, checks for exceptions, and prepares drafts. Each handoff from one system or agent to the next follows written rules, and every output stops at my review before anything goes out.
 
-## Scorecard Structure
+## Systems Connected Through Workflow Handoffs
 
-The scorecard is a weighted 100-point score, capped at 100. It covers five areas of field performance:
+| System | What It Is Used For | Access Model |
+|---|---|---|
+| **Power BI** | Daily and weekly performance readouts, regional and national, and recognition scorecards | Read-only |
+| **CRM / Salesforce** | Visit scheduling and coverage checks, afternoon overtime watch, evening zero-punch check, and receipt photo lookups in end-of-shift survey responses | Read-only by default. Schedule or record changes are drafted for my approval. |
+| **HRIS / Workday** | Team roster, markets, start dates, and onboarding status | Read-only lookups |
+| **Corporate Expense-Card Platform** | Missing-receipt audits and matching missing receipts to photos reps already submitted | The only write is attaching a matched receipt under strict match rules. Unclear matches come to me first. Transactions are never approved, rejected, tagged, or annotated by an agent. |
+| **Microsoft 365 / SharePoint** | Daily Work Log, SOP Register, Team Knowledge Hub, and Outlook and Teams drafts | Drafts held for my review. Nothing is sent, shared, or published without my approval. |
 
-| Area | What It Measures |
-|---|---|
-| **Visits per week** | Whether the rep completed the expected number of store visits for the week. |
-| **Visit attainment** | How completed visits compare with the rep's scheduled visits. |
-| **Sales per visit** | Units sold per completed visit. |
-| **Engagements per visit** | Customer interactions per completed visit. |
-| **Conversion** | Units Sold divided by Engagements, using the definition in [KPI Definitions & Conversion Standards](../sql-analytics/README.md). |
+## How Facts Move Through a Handoff
 
-Target goals and point weights are internal and are not shown here. Started, canceled, and void visits do not count toward visits.
+```mermaid
+flowchart LR
+    subgraph SOURCES["Source Systems"]
+        P["Power BI"]
+        S["CRM / Salesforce"]
+        W["HRIS / Workday"]
+        E["Corporate Expense-Card Platform"]
+        M["Microsoft 365 / SharePoint"]
+    end
 
-## Consistency Rules
+    P --> A["Specialist Agents<br/>read facts, check for exceptions,<br/>prepare drafts"]
+    S --> A
+    W --> A
+    E --> A
+    M --> A
 
-- **One standard for every scope.** Regional and national scorecards use the same areas, the same conversion definition, and the same counting rules, so scores can be compared fairly.
-- **Every rep is included.** National scorecards list every rep. Reps with no activity are listed at the end with dashes.
-- **Open markets stay visible.** Open markets appear as open rows with dashes and are not scored.
-- **No estimated values.** A missing number is shown as a dash, never filled in with a guess.
+    C["Lead Operations Coordinator<br/>routes scheduled routines"] --> A
+    A --> G{{"Human Review Gate<br/>Nadia reviews and approves"}}
 
-### Handling Partial-Data Changes
+    G -- "approved" --> O["Report shared, schedule updated,<br/>or message sent"]
+    G -- "changes needed" --> C
+```
 
-When the source dashboard changes, I adjust the scorecard openly instead of estimating the missing data. For example, when a per-employee schedule view was removed from Power BI, visit attainment could no longer be scored. Rather than estimate it, I:
+Facts move from the source systems to the specialist agent that owns that area. The agent organizes them and prepares a draft. The draft waits at the Human Review Gate, where I decide whether it is approved, needs changes, or should be held.
 
-1. Reduced the maximum possible points by the points that area was worth, so reps were scored only on what could be measured.
-2. Showed visit attainment as a dash.
-3. Added a clear footnote explaining why the maximum changed.
+## Example Handoffs
 
-This keeps the scorecard honest and lets anyone reading it understand exactly what was scored.
+| Handoff | How It Works | Where It Stops |
+|---|---|---|
+| **Roster to scheduling** | Roster facts from the HR system, such as who is active, who has left, and when new hires start, help the scheduling agent spot visits still assigned to departed reps and open markets that need coverage. | Schedule plans are proposals until I approve them. |
+| **CRM to expense receipts** | Transactions missing a receipt on the expense-card platform are matched to receipt photos reps already submitted in the CRM. A match needs the same amount plus the same store or city. | If the card or time does not match, I am asked before anything is attached. |
+| **CRM to time compliance** | Afternoon overtime and evening missed-punch checks in the CRM surface exceptions the same day. | Exceptions are reported to me, not acted on. |
+| **Power BI to recognition and coaching** | Daily and weekly readouts and scorecards are prepared from Power BI using fixed metric definitions. | Every readout and scorecard is reviewed by me before it is shared. |
+| **Communications to the work log** | Emails, meetings, calls, and team messages are summarized into my Daily Work Log, along with what the agents did that day. | End-of-day recaps go to my own address only. |
 
-## Pre-Release Validation Checklist
+## Technical Boundary & Security Model
 
-Before any daily readout, weekly scorecard, or end-of-month coaching recap is shared, I confirm:
-
-- [ ] The date range is correct (previous day for daily, Monday through Sunday for weekly, the full month for end-of-month recaps).
-- [ ] Every active channel is selected. If the combined view is incomplete, each channel was pulled separately, added up, and noted in the report.
-- [ ] Conversion was calculated as Units Sold divided by Engagements for every rep.
-- [ ] There are no impossible numbers, such as units sold exceeding engagements or negative counts.
-- [ ] Reps with zero engagements show "no activity" instead of a conversion rate.
-- [ ] Roster changes are reflected, including new hires, departures, and open markets.
-- [ ] Open markets and reps with no data appear with dashes and were not dropped.
-- [ ] If the scoring maximum changed, the reduced maximum, dashes, and footnote are all in place.
-- [ ] No confidential details appear where they do not belong.
-- [ ] I have reviewed the final version myself.
-
-## Synthetic Weekly Scorecard Example
-
-The table below uses made-up territories and numbers for demonstration only.
-
-| Territory | Visits | Engagements | Units Sold | Conversion Rate | Score | Validation Status |
-|---|---|---|---|---|---|---|
-| Territory A | 9 | 180 | 90 | 50.0% | Scored | Pass: all checks complete |
-| Territory B | 10 | 200 | 80 | 40.0% | Scored | Pass: all checks complete |
-| Territory C | 0 | 0 | 0 | No activity | Not scored | Pass: reported as no activity |
-| Open Market | - | - | - | - | - | Pass: open row kept with dashes |
-
-## Why This Matters
-
-Consistent scoring rules build trust on both sides of the scorecard. Frontline reps know they are measured the same way every week and can see exactly how their score was reached. Senior leadership can rely on the numbers because the definitions, the checks, and any changes to the scoring are written down and disclosed. When the data changes, saying so openly protects that trust better than filling in a gap with an estimate.
+- **Browser-assisted, not API-based.** This is browser-assisted workflow orchestration, not a production API integration. Agents work inside each system's web application through the browser, and no custom code connects the systems.
+- **Human sign-in through browser handoff.** I complete every sign-in myself through a browser screen handoff. Agents never store, type, or handle my passwords. If a system is signed out, the agent stops, reports the block, and opens one sign-in request for me.
+- **Read-only defaults on reporting systems.** Reporting agents read dashboards and records without changing them. Allowed writes are narrow and defined, such as attaching a clearly matched receipt.
+- **Zero automated external sends.** No agent sends, posts, or publishes anything to the team or anyone outside without my explicit approval. Drafts stay drafts until I say to send.
+- **Plain-English governance.** Every handoff is governed by written rules, checklists, and review steps that I maintain without writing code.
 
 ## Related Pages
 
-- [KPI Definitions & Conversion Standards](../sql-analytics/README.md)
-- [Responsible AI Governance](../responsible-ai-governance/)
+- [AI Agent Development: 14-Agent Architecture](../ai-agent-development/README.md)
+- [Approval Gate Playbook](../responsible-ai-governance/approval-gate-playbook.md)
 
-*All descriptions are sanitized and all data is synthetic. No employer, client, program, or team member names, internal links, or proprietary figures are included.*
+*All descriptions are sanitized. No employer, client, program, or team member names, internal links, card numbers, or proprietary figures are included.*

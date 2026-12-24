@@ -1,79 +1,65 @@
-# Nadia L. Krause | Executive Portfolio
+# KPI Definitions & Conversion Standards (Plain-English Analytics Spec)
 
-**People. Process. Technology. Performance.**
+**Portfolio area:** Data & Business Intelligence
+**Status:** Experience
+**Owner:** Nadia L. Krause, Field Operations Manager
 
-*AI & Technology Enablement | Business Transformation | Operational Excellence*
+> This folder holds the plain-English business logic behind my field analytics. It replaces an earlier SQL starter exercise, so every rule can be read, reviewed, and governed without writing code.
 
 ## Overview
 
-I am a field operations and retail insights leader with 20+ years of experience across consumer electronics, multi-location retail, financial services, and government contracting. Today I lead a multi-state retail field operations team across 13 markets in Georgia, Alabama, and Tennessee. I turn Power BI and CRM data, together with feedback from the frontline, into daily, weekly, and monthly reporting that leadership can act on.
+I lead a multi-state retail field operations team across 13 markets in Georgia, Alabama, and Tennessee. Every day and every week I turn Power BI and CRM data into reporting that supports coaching, recognition, and leadership updates. Reliable reporting starts with clear definitions. This page sets out, in plain English, what each core metric means, how conversion is calculated, and how I handle the edge cases that can quietly distort a report.
 
-I am a business-facing leader, not a software engineer. My contribution is designing how the work runs: the workflows, agent roles, reporting standards, checklists, and guardrails that keep an operation consistent and accountable. I design and oversee a team of 14 AI agents that handles recurring reporting, scheduling checks, time and expense follow-up, and work-log documentation. I govern that team in plain English, with written rules and review steps, and every output is held for my review before anything goes out.
+## Core Metric Definitions
 
-Outside of work, I lead in my community as a 2026 Hands On Atlanta Fellow and as Program Director for 48in48, where volunteer teams build pro bono websites for nonprofits.
-
-This repository is the technical companion to my Notion portfolio, the Executive Knowledge Center. It shows how I design workflows, define metrics, and govern AI-assisted work, using sanitized examples and synthetic data only.
-
-## Portfolio Areas
-
-These areas match the ten sections of my Executive Knowledge Center.
-
-1. **Executive Profile.** My leadership positioning, career history, credentials, and target focus.
-2. **People & Leadership.** Onboarding, coaching, recognition, and team culture across a dispersed field team.
-3. **AI & Technology Enablement.** My 14-agent operations team, agent role design, and workflow orchestration.
-4. **Business Transformation.** Operations hub design, team knowledge sites, and process redesign.
-5. **Operational Excellence.** Management cadence, quarterly business reviews, SOP governance, and compliance controls.
-6. **Data & Business Intelligence.** KPI scorecards, Power BI reporting standards, and metric definitions.
-7. **Enterprise Technology Integration.** Browser-assisted workflows across Power BI, Salesforce, Workday, SharePoint, and Microsoft 365.
-8. **AI & Data Governance.** Approval gates, data classification, redaction, and audit practices for AI-assisted work.
-9. **Professional Development.** Lean Six Sigma White Belt, Project Fundamentals, FEMA ICS 100, and ongoing analytics and AI enablement learning.
-10. **Community Leadership and Philanthropy.** Hands On Atlanta, 48in48, The Curtis House Greenhouse Project, Project 10 Million, and National First Responders Day.
-
-## Featured Work and Status
-
-| Work | Portfolio Area | Status | Where to Look |
-|---|---|---|---|
-| Multi-Agent Operations Team (14 agents) | AI & Technology Enablement | Experience | [ai-agent-development](ai-agent-development/) |
-| AI & Data Governance Framework (no-code toolkit) | AI & Data Governance | Experience | [responsible-ai-governance](responsible-ai-governance/) |
-| KPI Scorecard and Power BI Reporting System | Data & Business Intelligence | Experience | Notion portfolio |
-| Agent Instruction Design and Prompt Standards | AI & Technology Enablement | Experience | [prompt-engineering](prompt-engineering/) |
-| Scheduling, Time, and Expense Workflow Automation | Operational Excellence | Experience | [intelligent-automation](intelligent-automation/) |
-| Daily and Weekly Retail KPI Specifications (synthetic data) | Data & Business Intelligence | Experience | [sql-analytics](sql-analytics/), [python-analytics](python-analytics/) |
-| Cross-Platform Workflow Integration Standards | Enterprise Technology Integration | Experience | [enterprise-ai-integration](enterprise-ai-integration/) |
-| AI Field Operations Intelligence System | AI & Technology Enablement | Proposed | [field-operations-intelligence](field-operations-intelligence/) |
-| Personalized Field Performance Portal (design proposal) | Data & Business Intelligence | Proposed | Notion portfolio |
-
-**Status key**
-- **Experience:** work I designed, built, or run in my role.
-- **Prototype:** a plain-English demonstration built with synthetic data.
-- **Proposed:** a design or concept that has not been built.
-
-## Repository Map
-
-| Folder | What It Contains |
+| Metric | Plain-English Definition |
 |---|---|
-| [ai-agent-development](ai-agent-development/) | Architecture of my 14-agent field operations team, with professional role titles, a Mermaid diagram, the operating cadence, template consolidation governance, and the core operating guardrails. |
-| [prompt-engineering](prompt-engineering/) | Instruction design standards for specialist agents: clear roles, fixed metric definitions, output formats, and boundaries for what an agent may and may not do. |
-| [intelligent-automation](intelligent-automation/) | Recurring operations routines for scheduling, time compliance, expense receipts, and mileage drafts, and how each one is routed to an owner and held for approval. |
-| [sql-analytics](sql-analytics/) | Plain-English KPI definitions, conversion logic, and data-quality rules for field reporting, illustrated with synthetic data (being updated from earlier starter files). |
-| [python-analytics](python-analytics/) | Plain-English scorecard validation rules and weekly reporting checks using synthetic data (being updated from earlier starter files). |
-| [enterprise-ai-integration](enterprise-ai-integration/) | Plain-English cross-platform workflow handoffs across Power BI, Salesforce, Workday, SharePoint, and Microsoft 365 (being updated from earlier starter files). |
-| [responsible-ai-governance](responsible-ai-governance/) | No-code AI and data governance toolkit written in plain English: the six-area governance framework with a control matrix, a pre-publish redaction checklist, and a human-in-the-loop approval gate playbook. |
-| [field-operations-intelligence](field-operations-intelligence/) | Proposed concept for an AI field operations intelligence system, labeled as future work. |
+| **Visits** | Store visits that were completed by a field rep during the reporting period. Visits that were started, canceled, or voided do not count. |
+| **Engagements** | Customer interactions recorded by a field rep during completed visits. Engagements are the base that conversion is measured against. |
+| **Units Sold** | Units of product sold by a field rep during completed visits. |
+| **Conversion Rate** | Units Sold divided by Engagements, expressed as a percentage. |
 
-## How I Govern This Work
+### Why I Calculate Conversion Directly
 
-Everything in this repository can be read, reviewed, and maintained without writing code. The governance toolkit is a set of plain-English rules, checklists, and review steps that I apply myself before any agent output or portfolio artifact moves forward.
+I calculate conversion myself as Units Sold divided by Engagements, and I do not rely on a pre-built conversion tile in the dashboard. There are three reasons for that:
 
-## Technical Boundary
+1. **The denominator is explicit.** Anyone reading the report can see exactly how the rate was produced and check it against the two source numbers.
+2. **The definition stays the same everywhere.** Daily, weekly, regional, and national reports all use the same calculation, so results can be compared fairly across reps, markets, and time periods.
+3. **Dashboard changes do not change my standard.** When dashboard pages or filters change, my definition stays fixed, so a change in the tool never quietly becomes a change in the metric.
 
-The AI workflows in this portfolio are browser-assisted workflow orchestration. Agents work in web applications through the browser, and I complete every sign-in myself through a browser screen handoff. This is not a production API integration, and every workflow is governed in plain English without custom code.
+## Data-Quality & Edge-Case Rules
 
-## Evidence and Privacy Standards
+| Situation | Rule |
+|---|---|
+| **Zero-activity days** | If a rep has no engagements for the period, I never divide by zero. The conversion rate is reported as "no activity" instead of 0% or a guessed number. |
+| **Open or vacant markets** | An open market stays in the report as its own row, with dashes in every column. It is never dropped, so coverage gaps stay visible to leadership. |
+| **Reps with no data** | In national readouts, every rep is included. Reps with no activity are listed at the end with dashes rather than left out. |
+| **Missing data** | If a number is not posted or cannot be confirmed, it is shown as a dash or "not available." It is never estimated. |
+| **Channel completeness** | Before reading any totals, I confirm that every active channel is selected. If the combined view is incomplete, I pull each channel separately, add them up, and say so in the report. |
+| **Date range** | Daily reports cover the previous day. Weekly reports cover Monday through Sunday. The date range is confirmed before any numbers are read. |
+| **Read-only reporting** | Reporting is read-only in Power BI. Nothing in the source dashboard is changed. |
 
-- **Sanitized examples.** Workflows are described by what they do, not by internal system names, links, or screens.
-- **Synthetic data only.** Every dataset in this repository is made up for demonstration.
-- **No confidential employer or client information.** Employer, client, and program names, team member names, card numbers, store details, and proprietary figures are kept out.
-- **No invented outcomes.** I describe what was built and how it runs. I do not claim results I cannot support.
-- **Human-reviewed outputs.** Every artifact is reviewed by me before it is published.
-- **Accurate status.** Proposals and unfinished work are labeled as such.
+## Synthetic Data Example
+
+The table below uses made-up numbers to show how these rules work. It does not reflect any real rep, market, or result.
+
+| Rep or Market | Visits | Engagements | Units Sold | Conversion Rate | How to Read It |
+|---|---|---|---|---|---|
+| Rep 1 (Market A) | 9 | 180 | 90 | 50.0% | 90 divided by 180 |
+| Rep 2 (Market B) | 8 | 150 | 60 | 40.0% | 60 divided by 150 |
+| Rep 3 (Market C) | 0 | 0 | 0 | No activity | Zero engagements, so no rate is calculated |
+| Open Market | - | - | - | - | Open row kept in the report with dashes |
+
+## How I Govern This Without Code
+
+- **Daily review.** In the daily readout I check the date range, confirm every active channel was included, and look for "no activity" and open-market rows to make sure none were dropped.
+- **Weekly review.** In the weekly recap I confirm that conversion was calculated from Units Sold and Engagements for every rep, and that regional and national reports follow the same rules.
+- **Change control.** When a dashboard page or filter changes, I update the written rules first, then apply them to the next report, so the definitions stay documented.
+- **Approval.** Every report is reviewed by me before it is shared.
+
+## Related Pages
+
+- [Weekly KPI Scorecard Validation & Reporting Checks](../python-analytics/README.md)
+- [Responsible AI Governance](../responsible-ai-governance/)
+
+*All descriptions are sanitized and all data is synthetic. No employer, client, program, or team member names, internal links, or proprietary figures are included.*

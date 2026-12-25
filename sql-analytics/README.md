@@ -1,79 +1,65 @@
-# Weekly KPI Scorecard Validation & Reporting Checks (Plain-English Spec)
+# KPI Definitions & Conversion Standards (Plain-English Analytics Spec)
 
 **Portfolio area:** Data & Business Intelligence
 **Status:** Experience
 **Owner:** Nadia L. Krause, Field Operations Manager
 
-> This folder documents the plain-English validation and scoring rules behind my weekly recognition and coaching scorecard, so the rules can be governed in plain English without writing code.
+> This folder holds the plain-English business logic behind my field analytics, so every rule can be read, reviewed, and governed without writing code.
 
 ## Overview
 
-The KPI scorecard gives me an objective way to recognize top performers and focus coaching across my team. It is filled for the daily readout and the Monday weekly recap, at both regional scope (my 13 markets across Georgia, Alabama, and Tennessee) and national scope (every state in the program). This page explains how the scorecard is structured, how I keep scoring consistent, and the checks I run before any scorecard or recap is shared.
+I lead a multi-state retail field operations team across 13 markets in Georgia, Alabama, and Tennessee. Every day and every week I turn Power BI and CRM data into reporting that supports coaching, recognition, and leadership updates. Reliable reporting starts with clear definitions. This page sets out, in plain English, what each core metric means, how conversion is calculated, and how I handle the edge cases that can quietly distort a report.
 
-## Scorecard Structure
+## Core Metric Definitions
 
-The scorecard is a weighted 100-point score, capped at 100. It covers five areas of field performance:
-
-| Area | What It Measures |
+| Metric | Plain-English Definition |
 |---|---|
-| **Visits per week** | Whether the rep completed the expected number of store visits for the week. |
-| **Visit attainment** | How completed visits compare with the rep's scheduled visits. |
-| **Sales per visit** | Units sold per completed visit. |
-| **Engagements per visit** | Customer interactions per completed visit. |
-| **Conversion** | Units Sold divided by Engagements, using the definition in [KPI Definitions & Conversion Standards](../sql-analytics/README.md). |
+| **Visits** | Store visits that were completed by a field rep during the reporting period. Visits that were started, canceled, or voided do not count. |
+| **Engagements** | Customer interactions recorded by a field rep during completed visits. Engagements are the base that conversion is measured against. |
+| **Units Sold** | Units of product sold by a field rep during completed visits. |
+| **Conversion Rate** | Units Sold divided by Engagements, expressed as a percentage. |
 
-Target goals and point weights are internal and are not shown here. Started, canceled, and void visits do not count toward visits.
+### Why I Calculate Conversion Directly
 
-## Consistency Rules
+I calculate conversion myself as Units Sold divided by Engagements, and I do not rely on a pre-built conversion tile in the dashboard. There are three reasons for that:
 
-- **One standard for every scope.** Regional and national scorecards use the same areas, the same conversion definition, and the same counting rules, so scores can be compared fairly.
-- **Every rep is included.** National scorecards list every rep. Reps with no activity are listed at the end with dashes.
-- **Open markets stay visible.** Open markets appear as open rows with dashes and are not scored.
-- **No estimated values.** A missing number is shown as a dash, never filled in with a guess.
+1. **The denominator is explicit.** Anyone reading the report can see exactly how the rate was produced and check it against the two source numbers.
+2. **The definition stays the same everywhere.** Daily, weekly, regional, and national reports all use the same calculation, so results can be compared fairly across reps, markets, and time periods.
+3. **Dashboard changes do not change my standard.** When dashboard pages or filters change, my definition stays fixed, so a change in the tool never quietly becomes a change in the metric.
 
-### Handling Partial-Data Changes
+## Data-Quality & Edge-Case Rules
 
-When the source dashboard changes, I adjust the scorecard openly instead of estimating the missing data. For example, when a per-employee schedule view was removed from Power BI, visit attainment could no longer be scored. Rather than estimate it, I:
+| Situation | Rule |
+|---|---|
+| **Zero-activity days** | If a rep has no engagements for the period, I never divide by zero. The conversion rate is reported as "no activity" instead of 0% or a guessed number. |
+| **Open or vacant markets** | An open market stays in the report as its own row, with dashes in every column. It is never dropped, so coverage gaps stay visible to leadership. |
+| **Reps with no data** | In national readouts, every rep is included. Reps with no activity are listed at the end with dashes rather than left out. |
+| **Missing data** | If a number is not posted or cannot be confirmed, it is shown as a dash or "not available." It is never estimated. |
+| **Channel completeness** | Before reading any totals, I confirm that every active channel is selected. If the combined view is incomplete, I pull each channel separately, add them up, and say so in the report. |
+| **Date range** | Daily reports cover the previous day. Weekly reports cover Monday through Sunday. The date range is confirmed before any numbers are read. |
+| **Read-only reporting** | Reporting is read-only in Power BI. Nothing in the source dashboard is changed. |
 
-1. Reduced the maximum possible points by the points that area was worth, so reps were scored only on what could be measured.
-2. Showed visit attainment as a dash.
-3. Added a clear footnote explaining why the maximum changed.
+## Synthetic Data Example
 
-This keeps the scorecard honest and lets anyone reading it understand exactly what was scored.
+The table below uses made-up numbers to show how these rules work. It does not reflect any real rep, market, or result.
 
-## Pre-Release Validation Checklist
+| Rep or Market | Visits | Engagements | Units Sold | Conversion Rate | How to Read It |
+|---|---|---|---|---|---|
+| Rep 1 (Market A) | 9 | 180 | 90 | 50.0% | 90 divided by 180 |
+| Rep 2 (Market B) | 8 | 150 | 60 | 40.0% | 60 divided by 150 |
+| Rep 3 (Market C) | 0 | 0 | 0 | No activity | Zero engagements, so no rate is calculated |
+| Open Market | - | - | - | - | Open row kept in the report with dashes |
 
-Before any daily readout, weekly scorecard, or end-of-month coaching recap is shared, I confirm:
+## How I Govern This Without Code
 
-- [ ] The date range is correct (previous day for daily, Monday through Sunday for weekly, the full month for end-of-month recaps).
-- [ ] Every active channel is selected. If the combined view is incomplete, each channel was pulled separately, added up, and noted in the report.
-- [ ] Conversion was calculated as Units Sold divided by Engagements for every rep.
-- [ ] There are no impossible numbers, such as units sold exceeding engagements or negative counts.
-- [ ] Reps with zero engagements show "no activity" instead of a conversion rate.
-- [ ] Roster changes are reflected, including new hires, departures, and open markets.
-- [ ] Open markets and reps with no data appear with dashes and were not dropped.
-- [ ] If the scoring maximum changed, the reduced maximum, dashes, and footnote are all in place.
-- [ ] No confidential details appear where they do not belong.
-- [ ] I have reviewed the final version myself.
-
-## Synthetic Weekly Scorecard Example
-
-The table below uses made-up territories and numbers for demonstration only.
-
-| Territory | Visits | Engagements | Units Sold | Conversion Rate | Score | Validation Status |
-|---|---|---|---|---|---|---|
-| Territory A | 9 | 180 | 90 | 50.0% | Scored | Pass: all checks complete |
-| Territory B | 10 | 200 | 80 | 40.0% | Scored | Pass: all checks complete |
-| Territory C | 0 | 0 | 0 | No activity | Not scored | Pass: reported as no activity |
-| Open Market | - | - | - | - | - | Pass: open row kept with dashes |
-
-## Why This Matters
-
-Consistent scoring rules build trust on both sides of the scorecard. Frontline reps know they are measured the same way every week and can see exactly how their score was reached. Senior leadership can rely on the numbers because the definitions, the checks, and any changes to the scoring are written down and disclosed. When the data changes, saying so openly protects that trust better than filling in a gap with an estimate.
+- **Daily review.** In the daily readout I check the date range, confirm every active channel was included, and look for "no activity" and open-market rows to make sure none were dropped.
+- **Weekly review.** In the weekly recap I confirm that conversion was calculated from Units Sold and Engagements for every rep, and that regional and national reports follow the same rules.
+- **Change control.** When a dashboard page or filter changes, I update the written rules first, then apply them to the next report, so the definitions stay documented.
+- **Approval.** Every report is reviewed by me before it is shared.
 
 ## Related Pages
 
-- [KPI Definitions & Conversion Standards](../sql-analytics/README.md)
+- [Weekly KPI Scorecard Validation & Reporting Checks](../python-analytics/README.md)
 - [Responsible AI Governance](../responsible-ai-governance/)
 
 *All descriptions are sanitized and all data is synthetic. No employer, client, program, or team member names, internal links, or proprietary figures are included.*

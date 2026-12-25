@@ -107,10 +107,6 @@ The proposed intelligence layer sits on top of the systems the team already uses
 
 Everything described as **Experience** already exists and runs in my role or is documented as a standard I use. Everything described as **Proposed** on this page is a design concept that has not been built.
 
-## Interview Talking Point
-
-"This is a concept I have designed, not a tool I have deployed. It takes the reporting standards, exception checks, and approval gates I already use with my agent team and describes how they could come together into one morning brief, an early exception radar, and a role-based coaching view. I would build it in phases, starting from the standards already in place, and in partnership with IT and security."
-
 ## Related Pages
 
 - [AI Agent Development: 14-Agent Field Operations Architecture](../ai-agent-development/)

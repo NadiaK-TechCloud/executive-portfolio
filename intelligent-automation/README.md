@@ -73,10 +73,6 @@ The table below shows how exceptions are presented for my review. Every row is m
 | 3 | Month-ahead scheduling | Market West | Open market with visits not yet planned | Flagged for review | Decide how to cover the market |
 | 4 | Month-ahead scheduling | Rep C (Market South) | Future visits still assigned to a departed rep | Flagged for review | Approve or adjust a proposed reassignment |
 
-## Interview Talking Point
-
-"I automated the recurring checks across my field operation: performance readouts, scheduling, time compliance, expense receipts, mileage, and my daily work log. Each workflow has one owner agent and written rules, and exceptions come to me in a clear queue. The automation finds the issues. I make the decisions."
-
 ## Related Pages
 
 - [AI Agent Development: 14-Agent Field Operations Architecture](../ai-agent-development/)

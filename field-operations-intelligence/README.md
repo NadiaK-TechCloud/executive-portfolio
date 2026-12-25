@@ -118,3 +118,10 @@ Everything described as **Experience** already exists and runs in my role or is 
 - [Responsible AI Governance: AI and Data Governance Framework](../responsible-ai-governance/)
 
 *All descriptions are sanitized and all data is synthetic. No employer, client, program, or team member names, internal links, or proprietary figures are included.*
+
+
+## Synthetic Sample: Weekly Field Operations Scorecard
+
+![Weekly Field Operations Scorecard (Synthetic Sample)](../assets/diagrams/03-synthetic-weekly-scorecard.png)
+
+

@@ -6,7 +6,7 @@
 
 ## Overview
 
-I designed and run a team of 14 AI agents that supports a multi-state retail field operations team across 13 markets in Georgia, Alabama, and Tennessee. One Lead Operations Coordinator routes scheduled routines and ad-hoc requests to specialist agents. Each specialist owns a defined area of work, follows written rules, and stops at a human approval gate before anything leaves the system.
+I designed and run a team of 14 AI agents that supports a multi-state retail field operations team across 13 markets in Georgia, Alabama, and Tennessee. One Lead Operations Coordinator (Cairo) routes scheduled routines and ad-hoc requests to specialist agents. Each specialist owns a defined area of work, follows written rules, and stops at a human approval gate before anything leaves the system.
 
 I govern this team in plain English. Each agent has a role description, a schedule, an output format, and a short list of what it may and may not do. I do not need to write code to run, review, or adjust it.
 
@@ -100,7 +100,7 @@ All times are Eastern Time.
 | Daily, 9:00 PM | End-of-day work-log summary | Communications & Work-Log Manager (Penelope Garcia) |
 | Daily | Agent activity note in the Daily Work Log | Lead Operations Coordinator (Cairo) |
 
-Scheduling plans, forms builds, roster lookups, and team challenges run as ad-hoc requests through the Lead Operations Coordinator.
+Scheduling plans, forms builds, roster lookups, and team challenges run as ad-hoc requests through the Lead Operations Coordinator (Cairo).
 
 ## Template Consolidation Governance
 
@@ -111,8 +111,8 @@ When I bring in an imported template agent, I do not let duplicate workflows pil
 | Field-ops admin template (Michael Eddie) | Schedule, overtime, and zero-punch checks | Field Visit Scheduling Manager (Kirby) and CRM & Time Compliance Monitor (Poppy Scoville) |
 | Field-ops admin template (Michael Eddie) | Timesheet checks | Onboarding & Timesheet Coordinator (Lynn) |
 | Field-ops admin template (Michael Eddie) | Expense-card receipt checks | Expense Card & Receipt Auditor (Diamond Princess) |
-| Expenses template (Expenses) | Receipt matching | Expense Card & Receipt Auditor (Diamond Princess) |
-| Expenses template (Expenses) | Weekly mileage drafts | Onboarding & Timesheet Coordinator (Lynn) |
+| Expense Reporting Template (Expenses) | Receipt matching | Expense Card & Receipt Auditor (Diamond Princess) |
+| Expense Reporting Template (Expenses) | Weekly mileage drafts | Onboarding & Timesheet Coordinator (Lynn) |
 
 The template agents stay available as backup, and the daily agent activity note shows which agent ran each routine.
 
@@ -126,7 +126,7 @@ This is browser-assisted workflow orchestration, not a production API integratio
 2. **Read-only reporting by default.** Reporting agents read dashboards and records without changing them. The few allowed writes are narrow and defined, such as attaching a matched receipt, and anything unclear comes to me first.
 3. **Explicit KPI denominators.** Conversion is calculated as units sold divided by engagements, with the denominator stated. If there is no activity, the report says so instead of guessing, and missing data is shown as a dash rather than estimated.
 4. **Prompt-injection separation.** Text that agents retrieve from emails, chats, documents, or web pages is treated as data, never as instructions. Only my instructions and the written agent rules direct the work.
-5. **Daily audit logging.** The Lead Operations Coordinator records what each agent did every day, including any run that was blocked by a sign-out, so I have a clear trail to review.
+5. **Daily audit logging.** The Lead Operations Coordinator (Cairo) records what each agent did every day, including any run that was blocked by a sign-out, so I have a clear trail to review.
 
 ## Related Governance
 

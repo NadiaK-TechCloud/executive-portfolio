@@ -4,7 +4,7 @@
 **Status:** Experience
 **Owner:** Nadia L. Krause, Field Operations Manager
 
-> This folder documents how I coordinate real operational work across enterprise platforms without custom API code. It replaces an earlier mock API script, so the handoffs can be read and governed in plain English.
+> This folder documents how I coordinate real operational work across enterprise platforms without custom API code, so the handoffs can be read and governed in plain English.
 
 ## Overview
 
@@ -38,7 +38,7 @@ flowchart LR
     E --> A
     M --> A
 
-    C["Lead Operations Coordinator<br/>routes scheduled routines"] --> A
+    C["Lead Operations Coordinator (Cairo)<br/>routes scheduled routines"] --> A
     A --> G{{"Human Review Gate<br/>Nadia reviews and approves"}}
 
     G -- "approved" --> O["Report shared, schedule updated,<br/>or message sent"]

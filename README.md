@@ -77,3 +77,22 @@ The AI workflows in this portfolio are browser-assisted workflow orchestration. 
 - **No invented outcomes.** I describe what was built and how it runs. I do not claim results I cannot support.
 - **Human-reviewed outputs.** Every artifact is reviewed by me before it is published.
 - **Accurate status.** Proposals and unfinished work are labeled as such.
+
+
+## Visual Architecture & Synthetic Samples
+
+### Plain-English Multi-Agent Operations Ecosystem
+![Plain-English Multi-Agent Operations Ecosystem](assets/diagrams/01-multi-agent-ecosystem-map.png)
+
+### Human-in-the-Loop AI Governance & Approval Flow
+![Human-in-the-Loop AI Governance & Approval Flow](assets/diagrams/02-human-in-the-loop-governance-flow.png)
+
+### Weekly Field Operations Scorecard (Synthetic Sample)
+![Weekly Field Operations Scorecard (Synthetic Sample)](assets/diagrams/03-synthetic-weekly-scorecard.png)
+
+
+
+
+
+
+

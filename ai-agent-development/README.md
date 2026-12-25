@@ -133,3 +133,10 @@ This is browser-assisted workflow orchestration, not a production API integratio
 The plain-English rules behind these guardrails are in [responsible-ai-governance](../responsible-ai-governance/), including the approval gate playbook and the pre-publish redaction checklist.
 
 *All descriptions are sanitized. No employer, client, program, or team member names, internal links, or proprietary figures are included.*
+
+
+## Visual Architecture: Multi-Agent Operations Ecosystem
+
+![Plain-English Multi-Agent Operations Ecosystem](../assets/diagrams/01-multi-agent-ecosystem-map.png)
+
+

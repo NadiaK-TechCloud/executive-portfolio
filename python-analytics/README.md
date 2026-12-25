@@ -4,7 +4,7 @@
 **Status:** Experience
 **Owner:** Nadia L. Krause, Field Operations Manager
 
-> This folder documents the plain-English validation and scoring rules behind my weekly recognition and coaching scorecard. It replaces an earlier Python starter script, so the rules can be governed in plain English without writing code.
+> This folder documents the plain-English validation and scoring rules behind my weekly recognition and coaching scorecard, so the rules can be governed in plain English without writing code.
 
 ## Overview
 

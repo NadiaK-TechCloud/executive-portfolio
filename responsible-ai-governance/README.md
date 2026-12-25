@@ -63,3 +63,10 @@ The Lead Operations Coordinator (Cairo) records what each agent did every day, i
 4. Before publishing any portfolio page, repository, or file, complete the redaction checklist and approve it yourself.
 
 *All descriptions are sanitized. No employer, client, program, or team member names, internal links, or proprietary figures are included.*
+
+
+## Visual Workflow: Human-in-the-Loop Governance & Approval Flow
+
+![Human-in-the-Loop AI Governance & Approval Flow](../assets/diagrams/02-human-in-the-loop-governance-flow.png)
+
+

@@ -6,7 +6,7 @@
 
 ## Overview
 
-I govern my team of 14 AI agents with written instructions in plain English. I call these instructions my prompt standards. Each instruction set tells an agent what its role is, which definitions to use, how to present its work, what it may and may not do, and how to hand work back to me for review. Because the rules are written in plain language, I can read every line, explain it in an interview, and update it myself without writing code.
+I govern my team of 14 AI agents with written instructions in plain English. I call these instructions my prompt standards. Each instruction set tells an agent what its role is, which definitions to use, how to present its work, what it may and may not do, and how to hand work back to me for review. Because the rules are written in plain language, I can read every line, explain it clearly to any stakeholder, and update it myself without writing code.
 
 These standards are what keep 14 specialist agents working the same way, day after day, even as dashboards change, team members come and go, and new requests come in.
 
@@ -25,7 +25,7 @@ Every agent instruction set I write uses the same six building blocks, in the sa
 
 ## Instruction Design Template
 
-This is the template I use when I set up or review an agent. I can walk an interviewer through it in about a minute: who the agent is, what it measures, how it reports, what it may never do, how it handles problems, and how its work is checked.
+This is the template I use when I set up or review an agent. I can walk any leader through it in about a minute: who the agent is, what it measures, how it reports, what it may never do, how it handles problems, and how its work is checked.
 
 | Section | What I Write | What I Check Before Approving |
 |---|---|---|
@@ -58,10 +58,6 @@ When an output is not quite right, I change the written rule, not the system. My
 4. **Review the draft output.** I compare the new draft with my expectation and with the source data.
 5. **Refine and roll out.** If the draft is right, I apply the same wording to any other agent that follows that rule. If it is not, I adjust the wording and test again.
 6. **Keep the record.** The change and its result are visible in the daily agent activity note and my Daily Work Log, so I know what changed and when.
-
-## Interview Talking Point
-
-"I write and govern the instructions for my 14 AI agents in plain English. Every instruction set covers the same six building blocks: role and scope, fixed metric definitions, output format, allowed actions and hard stops, escalation and missing-data rules, and verification. That structure is what keeps the agents consistent, and I can update any rule myself by rewording it, testing it on one routine, and reviewing the draft."
 
 ## Related Pages
 
